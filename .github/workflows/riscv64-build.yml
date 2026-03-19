@@ -1,0 +1,32 @@
+name: RISC-V 64 Build Test
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build Podman (riscv64)
+    runs-on: ubuntu-24.04-riscv
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y btrfs-progs go-md2man uidmap slirp4netns \
+            libapparmor-dev libglib2.0-dev libgpgme-dev libseccomp-dev \
+            libsystemd-dev pkg-config
+
+      - name: Set up Go
+        run: |
+          sudo apt-get install -y golang-go
+          go version
+
+      - name: Build
+        run: |
+          make binaries
+
+      - name: Verify
+        run: |
+          ./bin/podman --version
