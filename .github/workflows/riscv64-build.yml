@@ -20,6 +20,7 @@ jobs:
 
       - name: Set up Go
         run: |
+          sudo apt-get install -y golang-go
           go version
 
       - name: Build
